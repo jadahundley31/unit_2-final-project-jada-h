@@ -1,6 +1,7 @@
 package com.beyondthechapters.backend.models;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonCreator;
 
 @Entity
 @Table(name = "books_details",
@@ -27,6 +28,7 @@ public class BookDetails {
     @Column(name = "reading_status", nullable = false, length = 30)
     private String readingStatus = "NOT_STARTED";
 
+    @JsonCreator //Identifies a constructor or factory method to use when converting JSON into a Java object.
     public BookDetails() {
     }
 
