@@ -71,4 +71,24 @@ public class BookDetailsController {
         existingBookDetails.setCurrentPage(bookDetails.getCurrentPage());
         return bookDetailsRepository.save(existingBookDetails);
     }
+
+    @PutMapping("/{id}/status")
+    public BookDetails updateReadingStatus(@PathVariable Long id, @RequestBody BookDetails bookDetails) {
+        BookDetails existingBookDetails = bookDetailsRepository.findById(id).orElse(null);
+        if (existingBookDetails == null) {
+            return null;
+        }
+
+        String newReadingStatus = bookDetails.getReadingStatus();
+        if (newReadingStatus == null) {
+            return null;
+        }
+
+        if (!newReadingStatus.equals("NOT_STARTED") && !newReadingStatus.equals("READING") && !newReadingStatus.equals("FINISHED")) {
+            return null;
+        }
+
+        existingBookDetails.setReadingStatus(newReadingStatus);
+        return bookDetailsRepository.save(existingBookDetails);
+    }
 }
