@@ -57,4 +57,18 @@ public class BookDetailsController {
 
         return bookDetailsRepository.save(newBookDetails);
     }
+
+    @PutMapping("/{id}/progress")
+    public BookDetails updateReadingProgress(@PathVariable Long id, @RequestBody BookDetails bookDetails) {
+        BookDetails existingBookDetails = bookDetailsRepository.findById(id).orElse(null);
+        if (existingBookDetails == null) {
+            return null;
+        }
+
+        if (bookDetails.getCurrentPage() < 0) {
+            return null;
+        }
+        existingBookDetails.setCurrentPage(bookDetails.getCurrentPage());
+        return bookDetailsRepository.save(existingBookDetails);
+    }
 }
