@@ -91,4 +91,12 @@ public class BookDetailsController {
         existingBookDetails.setReadingStatus(newReadingStatus);
         return bookDetailsRepository.save(existingBookDetails);
     }
+
+    @DeleteMapping("/{id}")
+    public void deleteBookFromLibrary(@PathVariable Long id) {
+        BookDetails existingBookDetails = bookDetailsRepository.findById(id).orElse(null);
+        if (existingBookDetails != null) {
+            bookDetailsRepository.delete(existingBookDetails);
+        }
+    }
 }
