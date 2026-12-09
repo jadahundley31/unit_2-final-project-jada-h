@@ -4,7 +4,7 @@ import UserPersonal from "./components/pages/UserPersonal";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import About from "./components/pages/common/About";
-import { HashRouter, Routes, Route, useNavigate } from "react-router";
+import { Routes, Route } from "react-router";
 import "./App.css";
 import Home from "./components/pages/common/Home";
 
@@ -14,6 +14,7 @@ function App() {
     <div>
       <Header/>
       <Routes>
+        <Route path="/" element={<Home />} />
         <Route path="/home" element={<Home />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/about" element={<About />} />
