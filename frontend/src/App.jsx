@@ -5,14 +5,44 @@ import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import About from "./components/pages/common/About";
 import { Routes, Route } from "react-router";
+import { useState } from "react";
+import { getAllUsers } from "./services/api";
 import "./App.css";
 import Home from "./components/pages/common/Home";
 
-
 function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
+
+  function handleLogin() {
+    getAllUsers()
+      .then((users) => {
+        const user = users.find((u) => u.id === 1); // For demonstration, take the user with id 1
+        if (!user) {
+          throw new Error("User not found");
+        }
+
+        setCurrentUser(user);
+        setIsLoggedIn(true);   
+      })
+      .catch((error) => {
+        console.error("Error fetching users:", error);
+      });
+  }
+
+  function handleLogout() {
+    setCurrentUser(null);
+    setIsLoggedIn(false);
+  }
+
   return (
     <div>
-      <Header/>
+      <Header
+        isLoggedIn={isLoggedIn}
+        currentUser={currentUser}
+        handleLogin={handleLogin}
+        handleLogout={handleLogout}
+      />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/home" element={<Home />} />

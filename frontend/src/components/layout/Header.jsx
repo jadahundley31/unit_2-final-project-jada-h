@@ -2,7 +2,12 @@ import { Link, useLocation } from "react-router";
 import "./layout.css";
 import { useState } from "react";
 
-const Header = () => {
+const Header = ({
+  isLoggedIn,
+  currentUser,
+  handleLogin,
+  handleLogout, 
+}) => {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -32,8 +37,19 @@ const Header = () => {
           <li>{location.pathname !== "/quiz" && <Link to="/quiz">Start Quiz</Link>}</li>
           <li>{location.pathname !== "/user" && <Link to="/user">My Books</Link>}</li>
           <li>{location.pathname !== "/about" && <Link to="/about">About Us</Link>}</li>
+          {isLoggedIn ? (
+            <li>
+              <button onClick={handleLogout}>Logout</button>
+            </li>
+          ) : (
+            <li>
+              <button onClick={handleLogin}>Login</button>
+            </li>
+          )}
         </ul>
       </nav>
+
+      {currentUser && currentUser.firstName ? (<h1>Welcome back, {currentUser.firstName}!</h1>) : (<h1>Welcome, Guest!</h1>)}
     </header>
   );
 };
