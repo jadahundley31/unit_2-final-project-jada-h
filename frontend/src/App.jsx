@@ -4,7 +4,7 @@ import UserPersonal from "./components/pages/UserPersonal";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import About from "./components/pages/common/About";
-import { Routes, Route } from "react-router";
+import { Routes, Route, Navigate } from "react-router";
 import { useState } from "react";
 import { getAllUsers } from "./services/api";
 import "./App.css";
@@ -23,7 +23,7 @@ function App() {
         }
 
         setCurrentUser(user);
-        setIsLoggedIn(true);   
+        setIsLoggedIn(true);
       })
       .catch((error) => {
         console.error("Error fetching users:", error);
@@ -49,9 +49,14 @@ function App() {
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/about" element={<About />} />
         <Route path="/results" element={<Results />} />
-        <Route path="/user" element={<UserPersonal />} />
+        <Route
+          path="/user"
+          element={
+            isLoggedIn ? <UserPersonal /> : <Navigate to="/home" replace />
+          }
+        /> {/* replace prevents user from going back to /user after logging out */}
       </Routes>
-      <Footer/>
+      <Footer />
     </div>
   );
 }
