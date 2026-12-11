@@ -2,7 +2,7 @@ import { useLocation, useNavigate } from "react-router";
 import Recommendations from "./Recommendations";
 import "./results-recommendations.css";
 
-const Results = () => {
+const Results = ({ currentUser, isLoggedIn }) => {
     const location = useLocation();
     const navigate = useNavigate();
 
@@ -28,7 +28,11 @@ const Results = () => {
                 <p>{location.state.result}</p>
             </section>
 
-            <Recommendations personality={location.state.result}/>
+            <Recommendations 
+                personality={location.state.result}
+                currentUser={currentUser}
+                isLoggedIn={isLoggedIn}
+            />
 
             <div className="results-navigation">
                 <button onClick={handleRetakeQuiz}>

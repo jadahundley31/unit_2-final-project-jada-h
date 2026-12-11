@@ -48,7 +48,15 @@ function App() {
         <Route path="/home" element={<Home />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/about" element={<About />} />
-        <Route path="/results" element={<Results />} />
+        <Route 
+          path="/results" 
+          element={
+            <Results 
+              currentUser={currentUser}
+              isLoggedIn={isLoggedIn}
+            />
+          }
+        /> 
         <Route
           path="/user"
           element={
@@ -62,3 +70,4 @@ function App() {
 }
 
 export default App;
+

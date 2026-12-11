@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import "./results-recommendations.css";
 
-const Recommendations = ({ personality }) => {
+const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
   const [books, setBooks] = useState([]);
 
   useEffect(() => {
