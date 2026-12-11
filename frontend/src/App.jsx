@@ -52,7 +52,7 @@ function App() {
         <Route
           path="/user"
           element={
-            isLoggedIn ? <UserPersonal /> : <Navigate to="/home" replace />
+            isLoggedIn ? <UserPersonal currentUser={currentUser} /> : <Navigate to="/home" replace />
           }
         /> {/* replace prevents user from going back to /user after logging out */}
       </Routes>
