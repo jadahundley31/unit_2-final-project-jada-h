@@ -18,9 +18,11 @@ const Header = ({ isLoggedIn, currentUser, handleLogin, handleLogout }) => {
         }
         <strong>Beyond the Chapters</strong>
       </div>
+
       <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
         ☰
       </button>{" "}
+
       {/* If menuOpen is false, clicking changes it to true, and again back to false */}
       {/* if menuOpen is true, give nav the class "nav-open", otherwise don't add a class */}
       <nav className={menuOpen ? "nav-open" : ""}>
@@ -47,19 +49,22 @@ const Header = ({ isLoggedIn, currentUser, handleLogin, handleLogout }) => {
           </li>
           {isLoggedIn ? (
             <li>
-              <button onClick={handleLogout}>Logout</button>
+              <button className="auth-button" onClick={handleLogout}>
+                Logout
+              </button>
             </li>
           ) : (
             <li>
-              <button onClick={handleLogin}>Login</button>
+              <button className="auth-button"onClick={handleLogin}>Login</button>
             </li>
           )}
         </ul>
       </nav>
+
       {currentUser && currentUser.firstName ? (
-        <h1>Welcome back, {currentUser.firstName}!</h1>
+        <p className="user-greeting">Welcome back, {currentUser.firstName}!</p>
       ) : (
-        <h1>Welcome, Guest!</h1>
+        <p className="user-greeting">Welcome, Guest!</p>
       )}
     </header>
   );
