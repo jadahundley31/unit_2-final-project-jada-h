@@ -19,3 +19,23 @@ export function getBooksByUserId(userId) {
             return response.json();
         });
 }
+
+export function getAllBooks() { 
+    return fetch(`${API_BASE_URL}/books`)
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error("Failed to fetch books");
+            }
+            return response.json();
+        });
+}
+
+export function getAllPersonalities() { 
+    return fetch(`${API_BASE_URL}/personalities`)
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error("Failed to fetch personalities");
+            }
+            return response.json();
+        });
+}
