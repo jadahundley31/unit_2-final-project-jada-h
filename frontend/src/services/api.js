@@ -1,5 +1,6 @@
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
+//Get Requests: Read in CRUD
 export function getAllUsers() {
     return fetch(`${API_BASE_URL}/users`)
         .then((response) => {
@@ -38,4 +39,37 @@ export function getAllPersonalities() {
             }
             return response.json();
         });
+}
+
+//Post Requests: Create in CRUD
+export function addBook(book) {
+    return fetch(`${API_BASE_URL}/books`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(book),
+    })
+    .then((response) => {
+        if (!response.ok) {
+            throw new Error("Failed to add book");
+        }
+        return response.json();
+    });
+}
+
+export function addBookToLibrary(bookDetails) {
+    return fetch(`${API_BASE_URL}/book-details`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(bookDetails),
+    })
+    .then((response) => {
+        if (!response.ok) {
+            throw new Error("Failed to add book to library");
+        }
+        return response.json();
+    });
 }
