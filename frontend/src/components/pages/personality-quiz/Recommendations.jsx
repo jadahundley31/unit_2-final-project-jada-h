@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
+import { getAllBooks, getAllPersonalities, addBook, addBookToLibrary } from "../../../services/api";
 import "./results-recommendations.css";
 
 const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
   const [books, setBooks] = useState([]);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}mock-data/recommendedBooks.json`)//helps send data to /unit_1-final-project-jada-h/ for deployed app
+    fetch(`${import.meta.env.BASE_URL}mock-data/recommendedBooks.json`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to load file");
@@ -15,8 +17,8 @@ const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
       .then((jsonData) => {
         setBooks(jsonData);
       })
-      .catch((error) => {
-        console.log("Error loading data:", error);
+      .catch(() => {
+        setError("Unable to load recommended books. Please try again later.");
       });
   }, []);
 
@@ -27,27 +29,63 @@ const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
   });
 
   const handleSaveBook = (book) => {
-    const storedBooks = localStorage.getItem("savedBooks");
-    let usersBookList = [];
-
-    if (storedBooks !== null) {
-        usersBookList = JSON.parse(storedBooks); //turning storedBooks back into an array.
+    if (!isLoggedIn || !currentUser) {
+      alert("Please log in to save books.");
+      return;
     }
 
-    const bookAlreadySaved = usersBookList.some((savedBook) => {
-        return savedBook.id === book.id;
-    });
+    getAllBooks()
+      .then(books => {
+        const existingBook = books.find(b => b.title === book.title && b.author === book.author);
 
-    if (bookAlreadySaved === false) {
-        usersBookList.push(book);
-        localStorage.setItem("savedBooks", JSON.stringify(usersBookList));
-    }
-  };
+        if (existingBook) {
+          return existingBook;
+        } else {
+          return getAllPersonalities()
+            .then(personalities => {
+              const matchingPersonality = personalities.find(p => p.personality === book.category);
+
+              if (!matchingPersonality) {
+                throw new Error("Matching personality not found");
+              }
+
+              const newBook = {
+                title: book.title,
+                author: book.author,
+                description: book.summary,
+                coverUrl: book.cover,
+                personality: {
+                  id: matchingPersonality.id
+                }
+              };
+              return addBook(newBook)
+            });
+        }
+      })
+      .then(savedBook => {
+        const bookDetails = {
+          book: {
+            id: savedBook.id
+          },
+          user: {
+            id: currentUser.id
+          }
+        };
+        return addBookToLibrary(bookDetails);
+      })
+      .catch(error => {
+        console.error("Error saving books:", error);
+      }); 
+  }
 
   return (
     <div className="recommendations-section">
       <h2>Recommended Books</h2>
       
+      {error && (
+        <p className="library-error">{error}</p>
+    )}
+
       <div className="book-container">
         {matchingBooks.map((book) => {
           return (
