@@ -35,6 +35,15 @@ function App() {
     setIsLoggedIn(false);
   }
 
+  function handlePersonalityUpdate(updatedUser) {
+    setCurrentUser((previousUser) => {
+      if (previousUser && previousUser.id === updatedUser.id) {
+        return updatedUser;
+      }
+      return previousUser;
+    });
+  }
+
   return (
     <div>
       <Header
@@ -46,23 +55,33 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/home" element={<Home />} />
-        <Route path="/quiz" element={<Quiz />} />
-        <Route path="/about" element={<About />} />
         <Route 
-          path="/results" 
+          path="/quiz" 
           element={
-            <Results 
-              currentUser={currentUser}
-              isLoggedIn={isLoggedIn}
-            />
+            <Quiz currentUser={currentUser}
+                  isLoggedIn={isLoggedIn}
+                  handlePersonalityUpdate={handlePersonalityUpdate} 
+            /> 
           }
-        /> 
+        />
+        <Route path="/about" element={<About />} />
+        <Route
+          path="/results"
+          element={
+            <Results currentUser={currentUser} isLoggedIn={isLoggedIn} />
+          }
+        />
         <Route
           path="/user"
           element={
-            isLoggedIn ? <UserPersonal currentUser={currentUser} /> : <Navigate to="/home" replace />
+            isLoggedIn ? (
+              <UserPersonal currentUser={currentUser} />
+            ) : (
+              <Navigate to="/home" replace />
+            )
           }
-        /> {/* replace prevents user from going back to /user after logging out */}
+        />{" "}
+        {/* replace prevents user from going back to /user after logging out */}
       </Routes>
       <Footer />
     </div>
@@ -70,4 +89,3 @@ function App() {
 }
 
 export default App;
-

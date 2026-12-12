@@ -1,8 +1,12 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import './personality-quiz.css';
+import {
+  getAllPersonalities,
+  updateUserPersonality,
+} from "../../../services/api";
+import "./personality-quiz.css";
 
-const Quiz = () => {
+const Quiz = ({ currentUser, isLoggedIn, handlePersonalityUpdate }) => {
   const [questions, setQuestions] = useState([]);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -15,6 +19,8 @@ const Quiz = () => {
   });
   const [isComplete, setIsComplete] = useState(false);
   const navigate = useNavigate();
+  const [isSaving, setIsSaving] = useState(false);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}mock-data/personalityQuestions.json`)
@@ -27,10 +33,14 @@ const Quiz = () => {
       .then((jsonData) => {
         setQuestions(jsonData);
       })
-      .catch((error) => {
-        console.log("Error loading data:", error);
+      .catch(() => {
+        setError("Unable to load the quiz. Please try again later.");
       });
   }, []);
+
+  if (error) {
+    return <p className="library-error">{error}</p>;
+  }
 
   if (questions.length === 0) {
     return <p>Loading quiz...</p>;
@@ -95,8 +105,45 @@ const Quiz = () => {
     };
 
     const handleGetResults = () => {
+      if (isSaving) {
+        return;
+      }
       const result = calculateResults(scores);
-      navigate("/results", { state: { result } });
+
+      if (!isLoggedIn || !currentUser) {
+        navigate("/results", { state: { result } });
+        return;
+      }
+
+      setIsSaving(true);
+
+      getAllPersonalities()
+        .then((personalities) => {
+          const matchingPersonality = personalities.find(
+            (p) => p.personality === result,
+          );
+
+          if (!matchingPersonality) {
+            throw new Error("Matching personality not found");
+          }
+
+          return updateUserPersonality(currentUser.id, matchingPersonality.id);
+        })
+        .then((updatedUser) => {
+          handlePersonalityUpdate(updatedUser);
+          navigate("/results", { state: { result } });
+        })
+        .catch(() => {
+          navigate("/results", {
+            state: {
+              result,
+              saveError: "Unable to save your personality result.",
+            },
+          });
+        })
+        .finally(() => {
+          setIsSaving(false);
+        });
     };
 
     const calculateResults = (scores) => {
@@ -139,8 +186,8 @@ const Quiz = () => {
 
           <div className="quiz-navigation">
             {currentQuestion < questions.length - 1 && (
-              <button 
-                onClick={handleNextQuestion} 
+              <button
+                onClick={handleNextQuestion}
                 disabled={selectedCategory === ""}
               >
                 Next Question
@@ -148,7 +195,9 @@ const Quiz = () => {
             )}
 
             {isComplete && (
-              <button onClick={handleGetResults}>Get Results</button>
+              <button onClick={handleGetResults} disabled={isSaving}>
+                {isSaving ? "Saving..." : "Get Results"}
+              </button>
             )}
           </div>
         </div>

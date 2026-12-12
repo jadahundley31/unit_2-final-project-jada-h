@@ -179,3 +179,9 @@
     opacity: 0.7;
     transform: none;
 }
+
+.results-header .feedback-message {
+    font-family: 'Average Sans', sans-serif;
+    font-size: 1.1rem;
+    font-weight: normal;
+}

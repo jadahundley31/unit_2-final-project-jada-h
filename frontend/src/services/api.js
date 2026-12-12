@@ -73,3 +73,20 @@ export function addBookToLibrary(bookDetails) {
         return response.json();
     });
 }
+
+//Put Requests: Update in CRUD
+export function updateUserPersonality(userId, personalityId) {
+    return fetch(`${API_BASE_URL}/users/${userId}/personality`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ id: personalityId }),
+    })
+    .then((response) => {
+        if (!response.ok) {
+            throw new Error("Failed to update user personality");
+        }
+        return response.json();
+    });
+}
