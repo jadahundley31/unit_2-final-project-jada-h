@@ -1,5 +1,11 @@
 import { useState, useEffect } from "react";
-import { getAllBooks, getAllPersonalities, addBook, addBookToLibrary } from "../../../services/api";
+import {
+  getAllBooks,
+  getAllPersonalities,
+  getBooksByUserId,
+  addBook,
+  addBookToLibrary,
+} from "../../../services/api";
 import "./results-recommendations.css";
 
 const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
@@ -35,56 +41,68 @@ const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
     }
 
     getAllBooks()
-      .then(books => {
-        const existingBook = books.find(b => b.title === book.title && b.author === book.author);
+      .then((books) => {
+        const existingBook = books.find(
+          (b) => b.title === book.title && b.author === book.author,
+        );
 
         if (existingBook) {
           return existingBook;
         } else {
-          return getAllPersonalities()
-            .then(personalities => {
-              const matchingPersonality = personalities.find(p => p.personality === book.category);
+          return getAllPersonalities().then((personalities) => {
+            const matchingPersonality = personalities.find(
+              (p) => p.personality === book.category,
+            );
 
-              if (!matchingPersonality) {
-                throw new Error("Matching personality not found");
-              }
+            if (!matchingPersonality) {
+              throw new Error("Matching personality not found");
+            }
 
-              const newBook = {
-                title: book.title,
-                author: book.author,
-                description: book.summary,
-                coverUrl: book.cover,
-                personality: {
-                  id: matchingPersonality.id
-                }
-              };
-              return addBook(newBook)
-            });
+            const newBook = {
+              title: book.title,
+              author: book.author,
+              description: book.summary,
+              coverUrl: book.cover,
+              personality: {
+                id: matchingPersonality.id,
+              },
+            };
+            return addBook(newBook);
+          });
         }
       })
-      .then(savedBook => {
-        const bookDetails = {
-          book: {
-            id: savedBook.id
-          },
-          user: {
-            id: currentUser.id
+      .then((savedBook) => {
+        return getBooksByUserId(currentUser.id).then((savedBooks) => {
+          const alreadySaved = savedBooks.some(
+            (bookDetails) => bookDetails.book.id === savedBook.id,
+          );
+
+          if (alreadySaved) {
+            alert("This book is already in your library.");
+            return;
           }
-        };
-        return addBookToLibrary(bookDetails);
+
+          const bookDetails = {
+            book: {
+              id: savedBook.id,
+            },
+            user: {
+              id: currentUser.id,
+            },
+          };
+          return addBookToLibrary(bookDetails);
+        });
       })
-      .catch(error => {
+      .catch((error) => {
         console.error("Error saving books:", error);
-      }); 
-  }
+      });
+  };
 
   return (
     <div className="recommendations-section">
       <h2>Recommended Books</h2>
-      
-      {error && (
-        <p className="library-error">{error}</p>
-    )}
+
+      {error && <p className="library-error">{error}</p>}
 
       <div className="book-container">
         {matchingBooks.map((book) => {
