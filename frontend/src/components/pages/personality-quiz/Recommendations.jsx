@@ -11,6 +11,8 @@ import "./results-recommendations.css";
 const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
   const [books, setBooks] = useState([]);
   const [error, setError] = useState(null);
+  const [feedback, setFeedback] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}mock-data/recommendedBooks.json`)
@@ -35,10 +37,20 @@ const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
   });
 
   const handleSaveBook = (book) => {
-    if (!isLoggedIn || !currentUser) {
-      alert("Please log in to save books.");
+    if (isSaving) {
       return;
     }
+
+    if (!isLoggedIn || !currentUser) {
+      setFeedback({
+        type: "info",
+        message: "Please log in to save books.",
+      });
+      return;
+    }
+
+    setFeedback(null);
+    setIsSaving(true);
 
     getAllBooks()
       .then((books) => {
@@ -78,7 +90,10 @@ const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
           );
 
           if (alreadySaved) {
-            alert("This book is already in your library.");
+            setFeedback({
+              type: "info",
+              message: "This book is already in your library.",
+            });
             return;
           }
 
@@ -90,11 +105,22 @@ const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
               id: currentUser.id,
             },
           };
-          return addBookToLibrary(bookDetails);
+          return addBookToLibrary(bookDetails).then(() => {
+            setFeedback({
+              type: "success",
+              message: "Book successfully added to your library!",
+            });
+          });
         });
       })
-      .catch((error) => {
-        console.error("Error saving books:", error);
+      .catch(() => {
+        setFeedback({
+          type: "error",
+          message: "Unable to save your book. Please try again later.",
+        });
+      })
+      .finally(() => {
+        setIsSaving(false);
       });
   };
 
@@ -103,6 +129,8 @@ const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
       <h2>Recommended Books</h2>
 
       {error && <p className="library-error">{error}</p>}
+
+      {feedback && <p className={`feedback-message feedback-${feedback.type}`}>{feedback.message}</p>}
 
       <div className="book-container">
         {matchingBooks.map((book) => {
@@ -114,8 +142,8 @@ const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
               <h4>{book.author}</h4>
               <p>{book.summary}</p>
 
-              <button onClick={() => handleSaveBook(book)}>
-                Add to My List
+              <button onClick={() => handleSaveBook(book)} disabled={isSaving}>
+                {isSaving ? "Adding..." : "Add to My List"}
               </button>
             </div>
           );
