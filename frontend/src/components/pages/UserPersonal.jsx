@@ -6,6 +6,7 @@ import {
   updateReadingStatus,
 } from "../../services/api";
 import AddBookForm from "./AddBookForm";
+import BookSearch from "./BookSearch";
 import "../pages/personality-quiz/personality-quiz.css";
 
 const UserPersonal = ({ currentUser }) => {
@@ -359,10 +360,14 @@ const UserPersonal = ({ currentUser }) => {
 
         <aside className="add-book-sidebar">
           {currentUser && !isLoading && !error && (
-            <AddBookForm
-              currentUser={currentUser}
-              onBookAdded={handleBookAdded}
-            />
+            <>
+              <BookSearch />
+
+              <AddBookForm
+                currentUser={currentUser}
+                onBookAdded={handleBookAdded}
+              />
+            </>
           )}
         </aside>
       </div>
