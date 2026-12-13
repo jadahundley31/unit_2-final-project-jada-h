@@ -91,6 +91,22 @@ export function updateUserPersonality(userId, personalityId) {
     });
 }
 
+export function updateReadingProgress(bookDetailsId, currentPage) {
+    return fetch(`${API_BASE_URL}/book-details/${bookDetailsId}/progress`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ currentPage }),
+    })
+    .then((response) => {
+        if (!response.ok) {
+            throw new Error("Failed to update reading progress");
+        }
+        return response.json();
+    });
+}
+
 //Delete Requests: Delete in CRUD
 export function deleteBookFromLibrary(bookDetailsId) {
     return fetch(`${API_BASE_URL}/book-details/${bookDetailsId}`, {
