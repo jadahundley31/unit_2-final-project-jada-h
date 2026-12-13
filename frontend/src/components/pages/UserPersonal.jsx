@@ -5,8 +5,8 @@ import {
   updateReadingProgress,
   updateReadingStatus,
 } from "../../services/api";
-import AddBookForm from "./AddBookForm";
-import BookSearch from "./BookSearch";
+import AddBookForm from "./search-forms/AddBookForm";
+import BookSearch from "./search-forms/BookSearch";
 import "../pages/personality-quiz/personality-quiz.css";
 
 const UserPersonal = ({ currentUser }) => {
