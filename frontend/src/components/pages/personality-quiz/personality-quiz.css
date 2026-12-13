@@ -133,3 +133,40 @@
     opacity: 0.7;
     transform: none;
 }
+
+.reading-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    margin-top: auto;
+    margin-bottom: 12px;
+    background-color: #e5dace;
+    border-radius: 8px;
+    font-family: 'Average Sans', sans-serif;
+}
+
+.reading-progress p {
+    font-weight: bold;
+    color: #6b5544;
+    margin: 0;
+}
+
+.reading-progress label {
+    font-size: 0.95rem;
+    color: #6b5544;
+}
+
+.reading-progress input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid #b9a99d;
+    border-radius: 6px;
+    font-family: 'Average Sans', sans-serif;
+    font-size: 1rem;
+}
+
+.reading-progress button {
+    margin-top: 4px;
+}

@@ -1,5 +1,9 @@
 import { useState, useEffect } from "react";
-import { getBooksByUserId, deleteBookFromLibrary } from "../../services/api";
+import {
+  getBooksByUserId,
+  deleteBookFromLibrary,
+  updateReadingProgress,
+} from "../../services/api";
 import "../pages/personality-quiz/personality-quiz.css";
 
 const UserPersonal = ({ currentUser }) => {
@@ -9,6 +13,8 @@ const UserPersonal = ({ currentUser }) => {
   const [feedback, setFeedback] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [bookToDelete, setBookToDelete] = useState(null);
+  const [pageInputs, setPageInputs] = useState({});
+  const [isUpdatingProgress, setIsUpdatingProgress] = useState(false);
 
   useEffect(() => {
     if (!currentUser) {
@@ -35,7 +41,7 @@ const UserPersonal = ({ currentUser }) => {
   }, [currentUser]);
 
   const handleDeleteBook = (bookDetailsId) => {
-    if (isDeleting) {
+    if (isDeleting || isUpdatingProgress) {
       return;
     }
 
@@ -62,6 +68,62 @@ const UserPersonal = ({ currentUser }) => {
       .finally(() => {
         setIsDeleting(false);
         setBookToDelete(null);
+      });
+  };
+
+  const handlePageChange = (bookDetailsId, value) => {
+    setPageInputs((prevInputs) => ({
+      ...prevInputs,
+      [bookDetailsId]: value,
+    }));
+  };
+
+  const handleUpdateProgress = (bookDetailsId, currentPage) => {
+    if (isUpdatingProgress || isDeleting) {
+      return;
+    }
+
+    setFeedback(null);
+
+    const inputValue = pageInputs[bookDetailsId] ?? currentPage;
+    const newPage = Number(inputValue);
+
+    if (
+      String(inputValue).trim() === "" ||
+      !Number.isInteger(newPage) ||
+      newPage < 0 ||
+      newPage > 2147483647
+    ) {
+      setFeedback({
+        type: "error",
+        message: "Please enter a valid non-negative whole page number.",
+      });
+      return;
+    }
+
+    setIsUpdatingProgress(true);
+
+    updateReadingProgress(bookDetailsId, newPage)
+      .then((updatedBookDetails) => {
+        setSavedBooks((prevBooks) =>
+          prevBooks.map((book) =>
+            book.id === bookDetailsId ? updatedBookDetails : book,
+          ),
+        );
+        setFeedback({
+          type: "success",
+          message: "Reading progress updated successfully.",
+        });
+      })
+      .catch(() => {
+        setFeedback({
+          type: "error",
+          message:
+            "Unable to update your reading progress. Please try again later.",
+        });
+      })
+      .finally(() => {
+        setIsUpdatingProgress(false);
       });
   };
 
@@ -107,20 +169,54 @@ const UserPersonal = ({ currentUser }) => {
                 <h4>{bookDetails.book.author}</h4>
                 <p>{bookDetails.book.description}</p>
 
+                <div className="reading-progress">
+                  <p>Current Page: {bookDetails.currentPage}</p>
+
+                  <label htmlFor={`page-${bookDetails.id}`}>
+                    Update Current Page:
+                  </label>
+
+                  <input
+                    id={`page-${bookDetails.id}`}
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={
+                      pageInputs[bookDetails.id] ?? bookDetails.currentPage
+                    }
+                    onChange={(event) =>
+                      handlePageChange(bookDetails.id, event.target.value)
+                    }
+                    disabled={isUpdatingProgress || isDeleting}
+                  />
+
+                  <button
+                    onClick={() =>
+                      handleUpdateProgress(
+                        bookDetails.id,
+                        bookDetails.currentPage,
+                      )
+                    }
+                    disabled={isUpdatingProgress || isDeleting}
+                  >
+                    {isUpdatingProgress ? "Saving..." : "Save Progress"}
+                  </button>
+                </div>
+
                 {bookToDelete === bookDetails.id ? (
                   <div className="delete-confirmation">
                     <p>Are you sure you want to remove this book?</p>
 
                     <button
                       onClick={() => handleDeleteBook(bookDetails.id)}
-                      disabled={isDeleting}
+                      disabled={isDeleting || isUpdatingProgress}
                     >
                       {isDeleting ? "Removing..." : "Confirm"}
                     </button>
 
                     <button
                       onClick={() => setBookToDelete(null)}
-                      disabled={isDeleting}
+                      disabled={isDeleting || isUpdatingProgress}
                     >
                       Cancel
                     </button>
@@ -128,7 +224,7 @@ const UserPersonal = ({ currentUser }) => {
                 ) : (
                   <button
                     onClick={() => setBookToDelete(bookDetails.id)}
-                    disabled={isDeleting}
+                    disabled={isDeleting || isUpdatingProgress}
                   >
                     Remove
                   </button>
