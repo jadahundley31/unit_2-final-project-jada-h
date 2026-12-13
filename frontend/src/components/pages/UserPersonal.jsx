@@ -361,7 +361,10 @@ const UserPersonal = ({ currentUser }) => {
         <aside className="add-book-sidebar">
           {currentUser && !isLoading && !error && (
             <>
-              <BookSearch />
+              <BookSearch
+                currentUser={currentUser}
+                onBookAdded={handleBookAdded}
+              />
 
               <AddBookForm
                 currentUser={currentUser}

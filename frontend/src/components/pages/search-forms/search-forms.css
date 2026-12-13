@@ -1,0 +1,158 @@
+/* Manual Book Entry Form */
+
+.add-book-container, .book-search-container {
+  width: 100%;
+  margin: 0;
+  padding: 18px;
+  background-color: #e5dace;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.add-book-container h2, .book-search-container h2 {
+  text-align: center;
+  color: #6b5544;
+  font-family: 'Chewy', sans-serif;
+  font-size: 1.5rem;
+  margin: 0 0 18px;
+}
+
+.add-book-form button,
+.book-search-form button,
+.search-result-card button {
+  background-color: #b95c38;
+  color: #f2ebe1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.add-book-form input,
+.add-book-form textarea,
+.book-search-form input,
+.book-search-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid #b9a99d;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.add-book-form label, .book-search-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #6b5544;
+}
+
+.add-book-form textarea {
+  resize: vertical;
+}
+
+.add-book-form button {
+  background-color: #b95c38;
+  color: #f2ebe1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.add-book-form button:disabled,
+.book-search-form button:disabled,
+.search-result-card button:disabled {
+  background-color: #b9a99d;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Open Library Search */
+
+.add-book-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.search-attribution {
+  font-family: 'Average Sans', sans-serif;
+  font-size: 0.8rem;
+  text-align: center;
+  color: #6b5544;
+  margin: 10px 0;
+}
+
+.book-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+  font-family: 'Average Sans', sans-serif;
+}
+
+.book-search-results h3 {
+  color: #6b5544;
+  text-align: center;
+  margin: 0;
+}
+
+.search-result-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  background-color: #f2ebe1;
+  border-radius: 8px;
+}
+
+.search-book-cover,
+.search-cover-placeholder {
+  width: 65px;
+  height: 95px;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.search-book-cover {
+  object-fit: contain;
+}
+
+.search-cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #d5c8b8;
+  color: #6b5544;
+  font-size: 0.75rem;
+}
+
+.search-book-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.search-book-info h4 {
+  color: #6b5544;
+  font-size: 0.95rem;
+  margin: 0 0 5px;
+}
+
+.search-book-info p {
+  font-size: 0.85rem;
+  margin: 0 0 10px;
+}
+
+.search-result-card button {
+  width: 100%;
+  padding: 8px;
+  font-size: 0.8rem;
+}
