@@ -134,7 +134,7 @@
     transform: none;
 }
 
-.reading-progress {
+.reading-progress, .reading-status {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -146,18 +146,18 @@
     font-family: 'Average Sans', sans-serif;
 }
 
-.reading-progress p {
+.reading-progress p, .reading-status p {
     font-weight: bold;
     color: #6b5544;
     margin: 0;
 }
 
-.reading-progress label {
+.reading-progress label, .reading-status label {
     font-size: 0.95rem;
     color: #6b5544;
 }
 
-.reading-progress input {
+.reading-progress input, .reading-status select {
     width: 100%;
     box-sizing: border-box;
     padding: 8px;
@@ -167,6 +167,6 @@
     font-size: 1rem;
 }
 
-.reading-progress button {
+.reading-progress button, .reading-status button {
     margin-top: 4px;
 }

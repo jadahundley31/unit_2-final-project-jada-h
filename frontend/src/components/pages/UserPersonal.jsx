@@ -3,6 +3,7 @@ import {
   getBooksByUserId,
   deleteBookFromLibrary,
   updateReadingProgress,
+  updateReadingStatus,
 } from "../../services/api";
 import "../pages/personality-quiz/personality-quiz.css";
 
@@ -15,6 +16,8 @@ const UserPersonal = ({ currentUser }) => {
   const [bookToDelete, setBookToDelete] = useState(null);
   const [pageInputs, setPageInputs] = useState({});
   const [isUpdatingProgress, setIsUpdatingProgress] = useState(false);
+  const [statusInputs, setStatusInputs] = useState({});
+  const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
 
   useEffect(() => {
     if (!currentUser) {
@@ -41,7 +44,7 @@ const UserPersonal = ({ currentUser }) => {
   }, [currentUser]);
 
   const handleDeleteBook = (bookDetailsId) => {
-    if (isDeleting || isUpdatingProgress) {
+    if (isDeleting || isUpdatingProgress || isUpdatingStatus) {
       return;
     }
 
@@ -79,7 +82,7 @@ const UserPersonal = ({ currentUser }) => {
   };
 
   const handleUpdateProgress = (bookDetailsId, currentPage) => {
-    if (isUpdatingProgress || isDeleting) {
+    if (isDeleting || isUpdatingProgress || isUpdatingStatus) {
       return;
     }
 
@@ -125,6 +128,64 @@ const UserPersonal = ({ currentUser }) => {
       .finally(() => {
         setIsUpdatingProgress(false);
       });
+  };
+
+  const handleStatusChange = (bookDetailsId, value) => {
+    setStatusInputs((prevInputs) => ({
+      ...prevInputs,
+      [bookDetailsId]: value,
+    }));
+  };
+
+  const handleUpdateStatus = (bookDetailsId, currentStatus) => {
+    if (isUpdatingStatus || isUpdatingProgress || isDeleting) {
+      return;
+    }
+
+    setFeedback(null);
+
+    const newStatus = statusInputs[bookDetailsId] ?? currentStatus;
+
+    const validStatuses = ["NOT_STARTED", "READING", "FINISHED"];
+
+    if (!validStatuses.includes(newStatus)) {
+      setFeedback({
+        type: "error",
+        message: "Please select a valid reading status.",
+      });
+      return;
+    }
+
+    setIsUpdatingStatus(true);
+
+    updateReadingStatus(bookDetailsId, newStatus)
+      .then((updatedBookDetails) => {
+        setSavedBooks((prevBooks) =>
+          prevBooks.map((book) =>
+            book.id === bookDetailsId ? updatedBookDetails : book,
+          ),
+        );
+        setFeedback({
+          type: "success",
+          message: "Reading status updated successfully.",
+        });
+      })
+      .catch(() => {
+        setFeedback({
+          type: "error",
+          message:
+            "Unable to update your reading status. Please try again later.",
+        });
+      })
+      .finally(() => {
+        setIsUpdatingStatus(false);
+      });
+  };
+
+  const statusLabels = {
+    NOT_STARTED: "Not Started",
+    READING: "Reading",
+    FINISHED: "Finished",
   };
 
   return (
@@ -187,7 +248,7 @@ const UserPersonal = ({ currentUser }) => {
                     onChange={(event) =>
                       handlePageChange(bookDetails.id, event.target.value)
                     }
-                    disabled={isUpdatingProgress || isDeleting}
+                    disabled={isUpdatingProgress || isDeleting || isUpdatingStatus}
                   />
 
                   <button
@@ -197,9 +258,50 @@ const UserPersonal = ({ currentUser }) => {
                         bookDetails.currentPage,
                       )
                     }
-                    disabled={isUpdatingProgress || isDeleting}
+                    disabled={isDeleting || isUpdatingProgress || isUpdatingStatus}
                   >
                     {isUpdatingProgress ? "Saving..." : "Save Progress"}
+                  </button>
+                </div>
+
+                <div className="reading-status">
+                  <p>
+                    Current Status: {statusLabels[bookDetails.readingStatus]}
+                  </p>
+
+                  <label htmlFor={`status-${bookDetails.id}`}>
+                    Update Reading Status:
+                  </label>
+
+                  <select
+                    id={`status-${bookDetails.id}`}
+                    value={
+                      statusInputs[bookDetails.id] ?? bookDetails.readingStatus
+                    }
+                    onChange={(event) =>
+                      handleStatusChange(bookDetails.id, event.target.value)
+                    }
+                    disabled={
+                      isUpdatingStatus || isUpdatingProgress || isDeleting
+                    }
+                  >
+                    <option value="NOT_STARTED">Not Started</option>
+                    <option value="READING">Reading</option>
+                    <option value="FINISHED">Finished</option>
+                  </select>
+
+                  <button
+                    onClick={() =>
+                      handleUpdateStatus(
+                        bookDetails.id,
+                        bookDetails.readingStatus,
+                      )
+                    }
+                    disabled={
+                      isUpdatingStatus || isUpdatingProgress || isDeleting
+                    }
+                  >
+                    {isUpdatingStatus ? "Saving..." : "Save Status"}
                   </button>
                 </div>
 
@@ -209,14 +311,14 @@ const UserPersonal = ({ currentUser }) => {
 
                     <button
                       onClick={() => handleDeleteBook(bookDetails.id)}
-                      disabled={isDeleting || isUpdatingProgress}
+                      disabled={isDeleting || isUpdatingProgress || isUpdatingStatus}
                     >
                       {isDeleting ? "Removing..." : "Confirm"}
                     </button>
 
                     <button
                       onClick={() => setBookToDelete(null)}
-                      disabled={isDeleting || isUpdatingProgress}
+                      disabled={isDeleting || isUpdatingProgress || isUpdatingStatus}
                     >
                       Cancel
                     </button>
@@ -224,7 +326,7 @@ const UserPersonal = ({ currentUser }) => {
                 ) : (
                   <button
                     onClick={() => setBookToDelete(bookDetails.id)}
-                    disabled={isDeleting || isUpdatingProgress}
+                    disabled={isDeleting || isUpdatingProgress || isUpdatingStatus}
                   >
                     Remove
                   </button>
