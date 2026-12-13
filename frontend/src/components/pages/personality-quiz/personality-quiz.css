@@ -82,3 +82,54 @@
   margin: 30px 0;
   color: #a04432;
 }
+
+.feedback-message {
+    font-family: 'Average Sans', sans-serif;
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 15px 20px;
+    border-radius: 8px;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.feedback-success {
+    background-color: #e5eddf;
+    color: #397344;
+}
+
+.feedback-info {
+    background-color: #f1e5cd;
+    color: #856323;
+}
+
+.feedback-error {
+    background-color: #f3ded8;
+    color: #a04432;
+}
+
+.delete-confirmation {
+    background-color: #f3ded8;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.delete-confirmation p {
+    color: #a04432;
+    margin: 0;
+}
+
+.delete-confirmation button:last-child {
+    background-color: #6b5544;
+}
+
+.user-personal-container .book-card button:disabled {
+    background-color: #b9a99d;
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+}

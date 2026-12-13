@@ -90,3 +90,15 @@ export function updateUserPersonality(userId, personalityId) {
         return response.json();
     });
 }
+
+//Delete Requests: Delete in CRUD
+export function deleteBookFromLibrary(bookDetailsId) {
+    return fetch(`${API_BASE_URL}/book-details/${bookDetailsId}`, {
+        method: "DELETE",
+    })
+    .then((response) => {
+        if (!response.ok) {
+            throw new Error("Failed to delete book from library");
+        }
+    });
+}
