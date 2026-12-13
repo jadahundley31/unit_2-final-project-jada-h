@@ -7,7 +7,6 @@ import About from "./components/pages/common/About";
 import { Routes, Route, Navigate } from "react-router";
 import { useState } from "react";
 import { getAllUsers } from "./services/api";
-import "./App.css";
 import Home from "./components/pages/common/Home";
 
 function App() {
