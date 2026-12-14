@@ -5,6 +5,7 @@ import {
   addBook,
   addBookToLibrary,
 } from "../../../services/api";
+import FeedbackMessage from "../../shared-components/FeedbackMessage";
 import "./search-forms.css";
 
 const AddBookForm = ({ currentUser, onBookAdded }) => {
@@ -124,11 +125,7 @@ const AddBookForm = ({ currentUser, onBookAdded }) => {
     <div className="add-book-container">
       <h2>Add a Book</h2>
 
-      {feedback && (
-        <p className={`feedback-message feedback-${feedback.type}`}>
-          {feedback.message}
-        </p>
-      )}
+      <FeedbackMessage feedback={feedback} setFeedback={setFeedback} />
 
       <form className="add-book-form" onSubmit={handleSubmit}>
         <label htmlFor="book-title">

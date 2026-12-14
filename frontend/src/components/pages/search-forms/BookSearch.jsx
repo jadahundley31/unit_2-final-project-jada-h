@@ -6,6 +6,8 @@ import {
   addBook,
   addBookToLibrary,
 } from "../../../services/api";
+import FeedbackMessage from "../../shared-components/FeedbackMessage";
+import BookCover from "../../shared-components/BookCover";
 import "./search-forms.css";
 
 const BookSearch = ({ currentUser, onBookAdded }) => {
@@ -150,11 +152,7 @@ const BookSearch = ({ currentUser, onBookAdded }) => {
     <div className="book-search-container">
       <h2>Find a Book</h2>
 
-      {feedback && (
-        <p className={`feedback-message feedback-${feedback.type}`}>
-          {feedback.message}
-        </p>
-      )}
+      <FeedbackMessage feedback={feedback} setFeedback={setFeedback} />
 
       <form className="book-search-form" onSubmit={handleSearch}>
         <label>
@@ -194,15 +192,13 @@ const BookSearch = ({ currentUser, onBookAdded }) => {
 
           {searchResults.map((book) => (
             <div className="search-result-card" key={book.key}>
-              {book.cover_i ? (
-                <img
-                  className="search-book-cover"
-                  src={getCoverUrl(book.cover_i)}
-                  alt={`${book.title} cover`}
-                />
-              ) : (
-                <div className="search-cover-placeholder">No Cover</div>
-              )}
+              <BookCover
+                title={book.title}
+                coverUrl={getCoverUrl(book.cover_i)}
+                imageClass="search-book-cover"
+                placeholderClass="search-cover-placeholder"
+                placeholderText="No Cover"
+              />
 
               <div className="search-book-info">
                 <h4>{book.title}</h4>

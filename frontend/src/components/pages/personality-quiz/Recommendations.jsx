@@ -6,6 +6,9 @@ import {
   addBook,
   addBookToLibrary,
 } from "../../../services/api";
+import FeedbackMessage from "../../shared-components/FeedbackMessage";
+import BookCover from "../../shared-components/BookCover";
+import BookCard from "../../shared-components/BookCard";
 import "./results-recommendations.css";
 
 const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
@@ -130,17 +133,19 @@ const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
 
       {error && <p className="library-error">{error}</p>}
 
-      {feedback && <p className={`feedback-message feedback-${feedback.type}`}>{feedback.message}</p>}
+      <FeedbackMessage feedback={feedback} setFeedback={setFeedback} />
 
       <div className="book-container">
         {matchingBooks.map((book) => {
           return (
             <div key={book.id} className="book-card">
-              <img className="book-cover" src={book.cover} alt={book.title} />
-
-              <h3>{book.title}</h3>
-              <h4>{book.author}</h4>
-              <p>{book.summary}</p>
+              <BookCard
+                key={book.id}
+                title={book.title}
+                author={book.author}
+                description={book.summary}
+                coverUrl={book.cover}
+              ></BookCard>
 
               <button onClick={() => handleSaveBook(book)} disabled={isSaving}>
                 {isSaving ? "Adding..." : "Add to My List"}

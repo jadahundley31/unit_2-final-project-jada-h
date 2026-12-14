@@ -7,6 +7,9 @@ import {
 } from "../../services/api";
 import AddBookForm from "./search-forms/AddBookForm";
 import BookSearch from "./search-forms/BookSearch";
+import FeedbackMessage from "../shared-components/FeedbackMessage";
+import BookCover from "../shared-components/BookCover";
+import BookCard from "../shared-components/BookCard";
 import "../pages/personality-quiz/personality-quiz.css";
 
 const UserPersonal = ({ currentUser }) => {
@@ -200,11 +203,7 @@ const UserPersonal = ({ currentUser }) => {
         <section className="saved-books-section">
           <h2 style={{ fontFamily: "Average Sans" }}>My Saved Books</h2>
 
-          {feedback && (
-            <p className={`feedback-message feedback-${feedback.type}`}>
-              {feedback.message}
-            </p>
-          )}
+          <FeedbackMessage feedback={feedback} setFeedback={setFeedback} />
 
           {isLoading && (
             <p className="library-message">Loading your saved books...</p>
@@ -222,21 +221,13 @@ const UserPersonal = ({ currentUser }) => {
               {savedBooks.map((bookDetails) => {
                 return (
                   <div key={bookDetails.id} className="book-card">
-                    {bookDetails.book.coverUrl ? (
-                      <img
-                        className="book-cover"
-                        src={bookDetails.book.coverUrl}
-                        alt={bookDetails.book.title}
-                      />
-                    ) : (
-                      <div className="book-cover-placeholder">
-                        No Cover Available
-                      </div>
-                    )}
-
-                    <h3>{bookDetails.book.title}</h3>
-                    <h4>{bookDetails.book.author}</h4>
-                    <p>{bookDetails.book.description}</p>
+                    <BookCard
+                      key={bookDetails.id}
+                      title={bookDetails.book.title}
+                      author={bookDetails.book.author}
+                      description={bookDetails.book.description}
+                      coverUrl={bookDetails.book.coverUrl}
+                    ></BookCard>
 
                     <div className="reading-progress">
                       <p>Current Page: {bookDetails.currentPage}</p>
