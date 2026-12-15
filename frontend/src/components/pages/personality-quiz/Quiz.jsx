@@ -175,6 +175,11 @@ const Quiz = ({ currentUser, isLoggedIn, handlePersonalityUpdate }) => {
               return (
                 <button
                   key={choice.id}
+                  className={
+                    selectedCategory === choice.category
+                      ? "selected-answer"
+                      : ""
+                  }
                   onClick={() => handleUserChoice(choice)}
                   disabled={selectedCategory !== ""}
                 >
