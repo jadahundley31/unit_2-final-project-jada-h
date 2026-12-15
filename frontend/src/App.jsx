@@ -8,15 +8,20 @@ import { Routes, Route, Navigate } from "react-router";
 import { useState } from "react";
 import { getAllUsers } from "./services/api";
 import Home from "./components/pages/common/Home";
+import FeedbackMessage from "./components/shared-components/FeedbackMessage";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
+  const [feedback, setFeedback] = useState(null);
 
   function handleLogin() {
+    setFeedback(null);
+
     getAllUsers()
       .then((users) => {
-        const user = users.find((u) => u.id === 1); // For demonstration, take the user with id 1
+        const user = users.find((u) => u.id === 1);
+
         if (!user) {
           throw new Error("User not found");
         }
@@ -24,8 +29,11 @@ function App() {
         setCurrentUser(user);
         setIsLoggedIn(true);
       })
-      .catch((error) => {
-        console.error("Error fetching users:", error);
+      .catch(() => {
+        setFeedback({
+          type: "error",
+          message: "Unable to log in. Please try again later.",
+        });
       });
   }
 
@@ -51,16 +59,19 @@ function App() {
         handleLogin={handleLogin}
         handleLogout={handleLogout}
       />
+
+      <FeedbackMessage feedback={feedback} setFeedback={setFeedback} />
+
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/home" element={<Home />} />
-        <Route 
-          path="/quiz" 
+        <Route
+          path="/quiz"
           element={
-            <Quiz currentUser={currentUser}
-                  isLoggedIn={isLoggedIn}
-                  handlePersonalityUpdate={handlePersonalityUpdate} 
-            /> 
+            <Quiz
+              currentUser={currentUser}
+              isLoggedIn={isLoggedIn}
+              handlePersonalityUpdate={handlePersonalityUpdate}
+            />
           }
         />
         <Route path="/about" element={<About />} />
@@ -76,7 +87,7 @@ function App() {
             isLoggedIn ? (
               <UserPersonal currentUser={currentUser} />
             ) : (
-              <Navigate to="/home" replace />
+              <Navigate to="/" replace />
             )
           }
         />{" "}

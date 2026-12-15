@@ -28,7 +28,7 @@ const Header = ({ isLoggedIn, currentUser, handleLogin, handleLogout }) => {
       <nav className={menuOpen ? "nav-open" : ""}>
         <ul>
           <li>
-            {location.pathname !== "/home" && <Link to="/home">Home</Link>}
+            {location.pathname !== "/" && <Link to="/">Home</Link>}
           </li>
           <li>
             {location.pathname !== "/quiz" && (

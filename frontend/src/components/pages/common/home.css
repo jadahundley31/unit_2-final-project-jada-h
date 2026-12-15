@@ -153,3 +153,41 @@ p, td {
     width: 100%;
   }
 }
+
+@media (max-width: 480px) {
+  .home-section {
+    padding: 0 15px;
+  }
+
+  .home-content h1 {
+    font-size: 2rem;
+  }
+
+  .home-image {
+    width: 100%;
+    max-width: 16rem;
+  }
+
+  .table-section {
+    margin-top: 30px;
+    padding: 25px 0;
+  }
+
+  .table-section td {
+    padding: 0 5px;
+    font-size: 0.85rem;
+    overflow-wrap: break-word;
+  }
+
+  .first-table-header th {
+    font-size: 1.5rem;
+  }
+
+  .second-table-header th {
+    font-size: 1rem;
+  }
+
+  .table-section button {
+    margin-top: 20px;
+  }
+}

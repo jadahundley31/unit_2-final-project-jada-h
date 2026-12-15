@@ -8,7 +8,6 @@ import {
 import AddBookForm from "./search-forms/AddBookForm";
 import BookSearch from "./search-forms/BookSearch";
 import FeedbackMessage from "../shared-components/FeedbackMessage";
-import BookCover from "../shared-components/BookCover";
 import BookCard from "../shared-components/BookCard";
 import "../pages/personality-quiz/personality-quiz.css";
 
@@ -26,18 +25,13 @@ const UserPersonal = ({ currentUser }) => {
 
   useEffect(() => {
     if (!currentUser) {
-      setSavedBooks([]);
-      setError(null);
-      setIsLoading(false);
       return;
     }
-
-    setIsLoading(true);
-    setError(null);
 
     getBooksByUserId(currentUser.id)
       .then((books) => {
         setSavedBooks(books);
+        setError(null);
       })
       .catch(() => {
         setSavedBooks([]);
@@ -199,7 +193,11 @@ const UserPersonal = ({ currentUser }) => {
 
   return (
     <div className="user-personal-container">
-      <div className="personal-library-layout">
+      <div
+        className={`personal-library-layout ${
+          isLoading || error ? "library-full-width" : ""
+        }`}
+      >
         <section className="saved-books-section">
           <h2 style={{ fontFamily: "Average Sans" }}>My Saved Books</h2>
 
@@ -220,15 +218,13 @@ const UserPersonal = ({ currentUser }) => {
             <div className="book-container">
               {savedBooks.map((bookDetails) => {
                 return (
-                  <div key={bookDetails.id} className="book-card">
-                    <BookCard
-                      key={bookDetails.id}
-                      title={bookDetails.book.title}
-                      author={bookDetails.book.author}
-                      description={bookDetails.book.description}
-                      coverUrl={bookDetails.book.coverUrl}
-                    ></BookCard>
-
+                  <BookCard
+                    key={bookDetails.id}
+                    title={bookDetails.book.title}
+                    author={bookDetails.book.author}
+                    description={bookDetails.book.description}
+                    coverUrl={bookDetails.book.coverUrl}
+                  >
                     <div className="reading-progress">
                       <p>Current Page: {bookDetails.currentPage}</p>
 
@@ -342,7 +338,7 @@ const UserPersonal = ({ currentUser }) => {
                         Remove
                       </button>
                     )}
-                  </div>
+                  </BookCard>
                 );
               })}
             </div>

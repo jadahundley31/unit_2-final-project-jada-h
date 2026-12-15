@@ -289,3 +289,25 @@
     max-width: 100%;
   }
 }
+
+.user-personal-container .book-cover,
+.user-personal-container .book-cover-placeholder {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.reading-progress,
+.reading-status {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.personal-library-layout.library-full-width {
+  grid-template-columns: 1fr;
+}
+
+.library-full-width .add-book-sidebar {
+  display: none;
+}

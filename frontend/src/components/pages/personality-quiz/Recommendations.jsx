@@ -7,7 +7,6 @@ import {
   addBookToLibrary,
 } from "../../../services/api";
 import FeedbackMessage from "../../shared-components/FeedbackMessage";
-import BookCover from "../../shared-components/BookCover";
 import BookCard from "../../shared-components/BookCard";
 import "./results-recommendations.css";
 
@@ -33,11 +32,7 @@ const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
       });
   }, []);
 
-  const matchingBooks = books.filter((book) => {
-    if (book.category === personality) {
-      return true;
-    }
-  });
+  const matchingBooks = books.filter((book) => book.category === personality);
 
   const handleSaveBook = (book) => {
     if (isSaving) {
@@ -138,19 +133,17 @@ const Recommendations = ({ personality, currentUser, isLoggedIn }) => {
       <div className="book-container">
         {matchingBooks.map((book) => {
           return (
-            <div key={book.id} className="book-card">
-              <BookCard
-                key={book.id}
-                title={book.title}
-                author={book.author}
-                description={book.summary}
-                coverUrl={book.cover}
-              ></BookCard>
-
+            <BookCard
+              key={book.id}
+              title={book.title}
+              author={book.author}
+              description={book.summary}
+              coverUrl={book.cover}
+            >
               <button onClick={() => handleSaveBook(book)} disabled={isSaving}>
                 {isSaving ? "Adding..." : "Add to My List"}
               </button>
-            </div>
+            </BookCard>
           );
         })}
       </div>
